@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şevval'e</title>
+<style>
+  :root{
+    --cream: #FBF3EC;
+    --blush: #F3D9CE;
+    --rose: #E7A99A;
+    --terra: #C97B68;
+    --ink: #4A3B36;
+    --ink-soft: #8A736C;
+    --gold: #D9A05B;
+    --paper: #FFFDFB;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+    color: var(--ink);
+    font-family: 'Iowan Old Style','Palatino Linotype', Georgia, serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  @font-face{
+    font-family: 'DisplaySerif';
+    src: local('Georgia');
+  }
+
+  .float-petal{
+    position:fixed;
+    top:-40px;
+    font-size:18px;
+    opacity:0.55;
+    pointer-events:none;
+    animation: fall linear infinite;
+    color: var(--rose);
+    z-index:0;
+  }
+
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); }
+  }
+
+  section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 60px 24px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    flex-direction:column;
+    text-align:center;
+    gap:18px;
+  }
+
+  .eyebrow{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--terra);
+    font-weight:600;
+  }
+
+  .hero-title{
+    font-size: clamp(40px, 9vw, 84px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em{
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .hero-sub{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 420px;
+    line-height:1.6;
+    margin-top:4px;
+  }
+
+  .scroll-hint{
+    margin-top: 50px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    animation: bob 2.4s ease-in-out infinite;
+    opacity:0.8;
+  }
+
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(8px); }
+  }
+
+  /* ---------- LETTER ---------- */
+  #letter{
+    flex-direction:column;
+  }
+
+  .letter-card{
+    background: var(--paper);
+    max-width: 620px;
+    width:100%;
+    padding: 56px 48px;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px -20px rgba(74,59,54,0.18);
+    position:relative;
+    opacity:0;
+    transform: translateY(24px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .letter-card.visible{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  .letter-card::before{
+    content:'';
+    position:absolute;
+    top:0; left:40px; right:40px;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  .letter-head{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 28px;
+  }
+
+  .letter-body p{
+    font-size: 18px;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .letter-body p:first-of-type::first-letter{
+    font-size: 52px;
+    font-weight:600;
+    color: var(--terra);
+    float:left;
+    line-height: 0.8;
+    margin-right: 10px;
+    margin-top: 6px;
+  }
+
+  .signature{
+    margin-top: 40px;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--terra);
+    text-align:right;
+  }
+
+  /* ---------- MEMORY ---------- */
+  #memory{
+    flex-direction:column;
+    gap: 36px;
+  }
+
+  .memory-title{
+    font-size: clamp(28px, 5vw, 42px);
+    text-align:center;
+    color: var(--ink);
+  }
+
+  .memory-title em{ color:var(--terra); font-style:italic; }
+
+  .memory-box{
+    max-width: 560px;
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 44px 40px;
+    box-shadow: 0 24px 50px -20px rgba(74,59,54,0.15);
+    text-align:center;
+  }
+
+  .memory-icon{
+    width:54px;
+    height:54px;
+    margin: 0 auto 22px;
+    opacity:0.85;
+  }
+
+  .memory-box p{
+    font-size:17px;
+    line-height:1.8;
+    color: var(--ink);
+  }
+
+  .memory-box .tag{
+    display:inline-block;
+    margin-top:20px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--blush);
+    padding-top:16px;
+    width:100%;
+  }
+
+  /* ---------- SURPRISE ---------- */
+  #surprise{
+    flex-direction:column;
+    gap: 28px;
+    text-align:center;
+  }
+
+  .surprise-pre{
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 420px;
+    line-height:1.7;
+  }
+
+  .envelope-wrap{
+    position:relative;
+    width: 220px;
+    height: 150px;
+    cursor:pointer;
+    perspective: 800px;
+  }
+
+  .envelope{
+    position:absolute;
+    inset:0;
+    background: var(--rose);
+    border-radius: 6px;
+    box-shadow: 0 20px 40px -15px rgba(201,123,104,0.5);
+    transition: transform 0.4s ease;
+  }
+
+  .envelope-wrap:hover .envelope{
+    transform: translateY(-6px) scale(1.02);
+  }
+
+  .envelope::before{
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background:
+      linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,0.35) 50%, transparent 50.5%),
+      linear-gradient(225deg, transparent 49.5%, rgba(255,255,255,0.35) 50%, transparent 50.5%);
+  }
+
+  .envelope-seal{
+    position:absolute;
+    top:50%; left:50%;
+    width:38px; height:38px;
+    background: var(--gold);
+    border-radius:50%;
+    transform: translate(-50%,-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    color: var(--paper);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .click-label{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--terra);
+  }
+
+  .reveal-card{
+    max-width: 520px;
+    background: var(--paper);
+    border-radius:4px;
+    padding: 44px 40px;
+    box-shadow: 0 24px 50px -20px rgba(74,59,54,0.18);
+    display:none;
+    opacity:0;
+    transform: scale(0.92);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal-card.shown{
+    display:block;
+    opacity:1;
+    transform: scale(1);
+  }
+
+  .reveal-card h3{
+    font-size: 24px;
+    color: var(--terra);
+    margin-bottom:16px;
+    font-style:italic;
+  }
+
+  .reveal-card p{
+    font-size:16px;
+    line-height:1.8;
+    color: var(--ink);
+    margin-bottom:14px;
+  }
+
+  .reveal-list{
+    margin-top:18px;
+    text-align:left;
+    font-size:15px;
+    color: var(--ink-soft);
+    line-height:1.9;
+  }
+
+  .reveal-list span{
+    color: var(--terra);
+    margin-right:6px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  #closing{
+    flex-direction:column;
+    text-align:center;
+    gap:22px;
+  }
+
+  .closing-title{
+    font-size: clamp(34px, 7vw, 60px);
+    color: var(--ink);
+    line-height:1.15;
+  }
+
+  .closing-title em{ color: var(--terra); font-style:italic; }
+
+  .closing-sub{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing:0.05em;
+    color: var(--ink-soft);
+    max-width: 380px;
+    line-height:1.7;
+  }
+
+  .heart-btn{
+    margin-top: 30px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    background: var(--terra);
+    color: var(--paper);
+    border:none;
+    padding: 16px 38px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 14px 30px -10px rgba(201,123,104,0.55);
+  }
+
+  .heart-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -10px rgba(201,123,104,0.65);
+  }
+
+  .footer-note{
+    margin-top:50px;
+    font-size:12px;
+    color: var(--ink-soft);
+    opacity:0.7;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    letter-spacing:0.05em;
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--terra);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  @media (max-width: 600px){
+    .letter-card, .memory-box, .reveal-card{ padding: 36px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="eyebrow">prensesim için</div>
+  <h1 class="hero-title">Sana bir şey<br><em>anlatmak</em> istiyorum</h1>
+  <p class="hero-sub">Söyleyecek çok söz var ama hiçbiri içimdekini tam karşılamıyor. Bari bunu, seninle ilk kurduğum dilde anlatayım.</p>
+  <div class="scroll-hint">
+    <span>↓ devam et</span>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="letter-card" id="letterCard">
+    <div class="letter-head">Sana</div>
+    <div class="letter-body">
+      <p>Sevgilim,
+
+Seni her zaman olduğu gibi dinlemeye, anlamaya ve her şey için çabalamaya çalışıyorum. Çünkü seni her şeyden çok seviyorum. Biliyorum, bazen hiçbir şeyi zamanında yapamıyorum; gönlünü almayı geciktiriyorum ve bu da sende ertelendiğin hissini oluşturuyor. Hislerine çok güveniyorum ve onları önemsiyorum.
+İstiyorum ki her zaman yanında olayım; güldüğünde, ağladığında, üzüldüğünde, mutlu olduğunda… Kısacası hayatının her anında seninle olmak istiyorum. Belki seni çok kırıyorum, belki de çok üzüyorum ama emin ol, seni çok iyi anlayabiliyor ve hissedebiliyorum. Sen benim her şeyimsin. Yaşattığım her şey için senden ayrıca özür dilerim.</p>
+      <p>Hata yaptım. Bunu örtmeye, hafifletmeye, başka bir şeye benzetmeye çalışmayacağım. Sadece şunu bilmeni istiyorum: seni anlıyorum. Ne hissettiğini, neden kırıldığını, neden bana güvenin sarsıldığını anlıyorum. Ve bu hatayı sahiplenmek, değişmek için ilk adımım.</p>
+      <p>Sen benim için aylar içinde "alışılan" bir şey değilsin. Sana bunu kanıtlamak için sabırlı olacağım, çünkü sözler kolay, ben bunu davranışlarımla göstermek istiyorum.</p>
+    </div>
+    <div class="signature">— seni her şeyden çok seven ben</div>
+  </div>
+</section>
+
+<section id="memory">
+  <h2 class="memory-title">Hatırlıyor musun, <em>ilk günleri</em>?</h2>
+  <div class="memory-box">
+    <svg class="memory-icon" viewBox="0 0 64 64" fill="none">
+      <rect x="10" y="14" width="44" height="36" rx="3" stroke="#C97B68" stroke-width="2"/>
+      <path d="M10 18 L32 36 L54 18" stroke="#C97B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="46" cy="44" r="9" fill="#D9A05B"/>
+      <path d="M42 44 L45 47 L51 41" stroke="#FFFDFB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p>Uzaktayken, sana ulaşmanın bir yolunu arayıp ilk web sitesini yaptığım günü hatırlıyorum. O zaman tek istediğim seni biraz güldürmek, biraz da "buradayım, uzakta olsam da seni düşünüyorum" diyebilmekti.</p>
+    <div class="tag">o site bir başlangıçtı — bu da bir devam</div>
+  </div>
+</section>
+
+<section id="surprise">
+  <p class="surprise-pre">O zaman sana küçük bir sürpriz hazırlamıştım. Bu sefer de öyle.</p>
+  <div class="envelope-wrap" id="envelopeWrap" tabindex="0" role="button" aria-label="Zarfı aç">
+    <div class="envelope">
+      <div class="envelope-seal">♡</div>
+    </div>
+  </div>
+  <span class="click-label">zarfa dokun</span>
+
+  <div class="reveal-card" id="revealCard">
+    <h3>Sana söz veriyorum</h3>
+    <p>Bu sadece bir özür değil, küçük bir söz listesi:</p>
+    <div class="reveal-list">
+      <p><span>—</span>Seni dinlediğimi hissetirmeye, gerçekten çalışacağım.</p>
+      <p><span>—</span>Hatamı bir kez söylemekle bırakmayacağım, davranışımla göstereceğim.</p>
+      <p><span>—</span>Senin gönlünü almayı ertlemek yerine o an çözmek için elimden geleni yapacağım.</p>
+      <p><span>—</span>İlk siteyi yaptığım günkü o heves hiç bitmeyecek.</p>
+    </div>
+  </div>
+</section>
+
+<section id="closing">
+  <h2 class="closing-title">Seni her <em>haliyle</em><br>seviyorum, sevgilim.</h2>
+  <p class="closing-sub">Kızgın halini, sessiz halini, gülen halini. Hepsini. Affetmen için acele etmiyorum, ben seninleyim.</p>
+  <button class="heart-btn" id="heartBtn">küçük bir kalp gönder</button>
+  <div class="footer-note" id="footNote"></div>
+</section>
+
+<script>
+  // floating petals
+  const petalSymbols = ['❀','✿','♡'];
+  const body = document.body;
+  for(let i=0;i<14;i++){
+    const p = document.createElement('div');
+    p.className = 'float-petal';
+    p.textContent = petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (10 + Math.random()*10) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    p.style.fontSize = (12 + Math.random()*14) + 'px';
+    body.appendChild(p);
+  }
+
+  // letter reveal on scroll
+  const letterCard = document.getElementById('letterCard');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ letterCard.classList.add('visible'); }
+    });
+  }, {threshold:0.3});
+  obs.observe(letterCard);
+
+  // envelope reveal
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const revealCard = document.getElementById('revealCard');
+  let opened = false;
+  function openEnvelope(){
+    if(opened) return;
+    opened = true;
+    revealCard.classList.add('shown');
+    envelopeWrap.style.pointerEvents = 'none';
+    envelopeWrap.style.opacity = '0.4';
+  }
+  envelopeWrap.addEventListener('click', openEnvelope);
+  envelopeWrap.addEventListener('keypress', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ openEnvelope(); }
+  });
+
+  // heart button
+  const heartBtn = document.getElementById('heartBtn');
+  const footNote = document.getElementById('footNote');
+  heartBtn.addEventListener('click', ()=>{
+    footNote.textContent = '♡ gönderildi — şimdi sana ulaşıyor';
+    for(let i=0;i<10;i++){
+      const h = document.createElement('div');
+      h.className = 'float-petal';
+      h.textContent = '♡';
+      h.style.left = '50vw';
+      h.style.top = '70vh';
+      h.style.position = 'fixed';
+      h.style.fontSize = (16 + Math.random()*16) + 'px';
+      h.style.color = '#C97B68';
+      h.style.animation = `riseHeart ${1.6 + Math.random()}s ease-out forwards`;
+      h.style.setProperty('--dx', (Math.random()*200 - 100) + 'px');
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 2600);
+    }
+  });
+
+  const styleSheet = document.createElement('style');
+  styleSheet.textContent = `
+    @keyframes riseHeart{
+      to{ transform: translate(var(--dx), -60vh) rotate(20deg); opacity:0; }
+    }
+  `;
+  document.head.appendChild(styleSheet);
+</script>
+
+</body>
+</html>
